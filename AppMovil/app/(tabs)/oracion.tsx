@@ -20,6 +20,10 @@ const ORACIONES_SECCIONES = [
   { id: 'oraciones', titulo: 'Oraciones', subtitulo: 'Del Vaticano: Padre nuestro, Ave María, Credo y más', icono: '📖', ruta: '/oraciones' },
   { id: 'jaculatorias', titulo: 'Jaculatorias', subtitulo: 'Oraciones breves para el día', icono: '🔥', ruta: '/oraciones/jaculatorias' },
   { id: 'novenas', titulo: 'Novenas', subtitulo: '18 devociones de 9 días', icono: '🕯️', ruta: '/oraciones/novena' },
+  { id: 'via-crucis', titulo: 'Vía Crucis', subtitulo: 'Las 14 estaciones de la Pasión', icono: '✝️', ruta: '/devociones/via-crucis' },
+  { id: 'via-lucis', titulo: 'Vía Lucis', subtitulo: 'Las 14 estaciones de la Pascua', icono: '☀️', ruta: '/devociones/via-lucis' },
+  { id: 'confesion', titulo: 'Confesión', subtitulo: 'Examen de conciencia y acto de contrición', icono: '🕊️', ruta: '/devociones/confesion' },
+  { id: 'latin', titulo: 'Oraciones en latín', subtitulo: 'Pater Noster, Ave Maria, Salve Regina y más', icono: '📜', ruta: '/devociones/latin' },
 ];
 
 export default function OracionScreen() {
