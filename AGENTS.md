@@ -29,7 +29,7 @@ This file is the single source of truth for any AI agent working on the repo (Cl
 
 - **Entrypoint**: `expo-router/entry` (in `package.json` `main` field). Routes in `app/`.
 - **Stack**: Expo SDK 56 / RN 0.85.3 / TS 5.9 / Fabric (`newArchEnabled: true`) / React Compiler (`experiments.reactCompiler: true`) / `edgeToEdgeEnabled` on Android.
-- **Routing**: expo-router 6 file-based. `app/_layout.tsx` = root layout (SQLiteProvider + FontSizeProvider + Stack). `app/(tabs)/_layout.tsx` = JS tab navigator (Liturgia/Home, Biblia, Calendario, Oración). Routes inside `(tabs)` get the tab bar; routes outside (`evangelio.tsx`, `rosario/`, `oraciones/`, `favoritos.tsx`, `test.tsx`, `santo/[id].tsx`) don't. La UI de Catecismo (YOUCAT/CIC) y Misal fue removida (tema ABM).
+- **Routing**: expo-router 6 file-based. `app/_layout.tsx` = root layout (SQLiteProvider + FontSizeProvider + Stack). `app/(tabs)/_layout.tsx` = JS tab navigator (Liturgia/Home, Biblia, Calendario, Oración). Routes inside `(tabs)` get the tab bar; routes outside (`evangelio.tsx`, `rosario/`, `oraciones/`, `devociones/`, `favoritos.tsx`, `test.tsx`, `santo/[id].tsx`) don't. La UI de Catecismo (YOUCAT/CIC) y Misal fue removida (tema ABM).
 - **DB**: Single `iglesia_digital.db` shipped in `AppMovil/assets/`, copied via `SQLiteProvider databaseName assetSource` with `useSuspense`. `metro.config.js` adds `db` to `assetExts` so Metro resolves `.db` files.
 - **DB Migrations**: `db/init.ts` uses `PRAGMA user_version` (latest: v11). V1 drops old FTS triggers. V2 (no-op, YOUCAT dropped in v4). V3 creates `novenas` + `novena_dias`. V4 creates `lecturas`. V5 creates misal tables. V6 creates `santos`. V7 creates `misal_santos`. V8 creates `youcat`. V9 creates `misal_guia`. V10 adds `segunda_lectura_ref`/`segunda_lectura` to `lecturas`. V11 creates `biblia_navarra`. FTS creation on every launch if missing.
 - **DB module**: Split into domain files in `db/` — `biblia.ts`, `catecismo.ts`, `lecturas.ts`, `misal.ts`, `santos.ts` + barrel `db.ts`. Each exports domain-specific query functions.
@@ -223,6 +223,9 @@ Note: These violations were never surfaced by `npm run lint` — `eslint-plugin-
 | `data/jaculatorias.ts` | Jaculatorias grouped by section (Jesús, Espíritu Santo, María, José, etc.) |
 | `data/notifications.ts` | `scheduleBibleNotifications`, `scheduleStreakNotification`, `cancel*`, `requestPermission` — 3 notificaciones diarias (7am evangelio, 12pm versículo, 8pm rachas) via expo-notifications |
 | `data/vatican-prayers.ts` | 23 prayers from Vatican News (Angelus, Magnificat, Te Deum, etc.) |
+| `data/devociones/estaciones.ts` | `VIA_CRUCIS`, `VIA_LUCIS` — 14 estaciones each (título, cita, meditación original). Rendered by `components/devociones/estaciones-screen.tsx` |
+| `data/devociones/confesion.ts` | `PASOS_CONFESION`, `EXAMEN` (por mandamientos), `RITO`, `ACTO_CONTRICION`. ⚠️ `confesion-screen.tsx` keeps checked items in memory only — never persist them |
+| `data/devociones/oraciones-latin.ts` | `ORACIONES_LATIN` — 12 oraciones latín/español. Language mode persisted in AsyncStorage (`oraciones_latin_modo`) |
 
 ## Android Quirks
 
